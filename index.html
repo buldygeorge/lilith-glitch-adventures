@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17152b" />
+    <meta name="description" content="Lilith & Glitch Adventures — a charming cat platformer built for mobile and desktop." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lilith & Glitch" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Lilith & Glitch Adventures</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gameCanvas" aria-label="Lilith & Glitch Adventures game"></canvas>
+
+      <header class="topbar" id="topbar">
+        <div class="brand hud-card">
+          <span class="brand-mark">L</span>
+          <div class="brand-copy">
+            <strong>Lilith & Glitch Adventures</strong>
+            <small id="levelLabel">Moonlit Garden</small>
+          </div>
+        </div>
+        <div class="hud hud-card" aria-live="polite">
+          <div class="hud-pill">
+            <span class="hud-icon coin-icon">●</span>
+            <span class="hud-value"><small>Coins</small><b id="coinCount">0</b></span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-pill">
+            <span class="hud-icon heart-icon">♥</span>
+            <span class="hud-value"><small>Lives</small><b id="heartCount">3</b></span>
+          </div>
+          <div class="hud-divider"></div>
+          <button class="icon-button" id="pauseButton" aria-label="Pause game">Ⅱ</button>
+        </div>
+      </header>
+
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <main class="screen active" id="homeScreen">
+        <div class="home-layout">
+          <section class="hero-panel">
+            <div class="eyebrow">A pocket-sized platforming tale</div>
+            <h1>Lilith &amp; Glitch<br /><em>Adventures.</em></h1>
+            <p>Run, leap, collect, and guide two very different cats through the moonlit world.</p>
+            <div class="home-actions">
+              <button class="primary-button" id="playButton">
+                <span>Play adventure</span>
+                <small id="continueText">Level 1 · Moonlit Garden</small>
+              </button>
+              <button class="round-button" id="soundButton" aria-label="Toggle sound">♫</button>
+            </div>
+          </section>
+
+          <nav class="home-nav" aria-label="Game menu">
+            <button data-panel="levels"><span>✦</span><b>Levels</b></button>
+            <button data-panel="wardrobe"><span>♢</span><b>Wardrobe</b></button>
+            <button data-panel="achievements"><span>★</span><b>Badges</b></button>
+            <button data-panel="leaderboard"><span>♛</span><b>Scores</b></button>
+          </nav>
+        </div>
+      </main>
+
+      <section class="screen modal-screen character-screen" id="characterScreen">
+        <div class="character-select-card">
+          <div class="character-heading">
+            <span class="result-kicker">Choose your adventurer</span>
+            <h2>Whose paws lead the way?</h2>
+            <p>You can change your explorer whenever you begin a new adventure.</p>
+          </div>
+          <div class="character-grid" role="radiogroup" aria-label="Playable character">
+            <button class="character-card" data-character="lilith" role="radio" aria-checked="true">
+              <canvas width="180" height="130" aria-hidden="true"></canvas>
+              <span class="character-check">✓</span>
+              <strong>Lilith</strong>
+              <small>Grey British Shorthair</small>
+              <em>Calm · Courageous</em>
+            </button>
+            <button class="character-card" data-character="glitch" role="radio" aria-checked="false">
+              <canvas width="180" height="130" aria-hidden="true"></canvas>
+              <span class="character-check">✓</span>
+              <strong>Glitch</strong>
+              <small>White Turkish Angora</small>
+              <em>Fluffy · Curious</em>
+            </button>
+          </div>
+          <button class="primary-button character-start" id="startAdventureButton">
+            <span>Start Adventure</span>
+            <small id="selectedCharacterText">Playing as Lilith</small>
+          </button>
+          <button class="text-button character-cancel" id="characterCancelButton">Not yet</button>
+        </div>
+      </section>
+
+      <section class="screen game-over-screen" id="gameOverScreen">
+        <div class="result-card">
+          <span class="result-kicker">Almost there</span>
+          <h2>Cat nap!</h2>
+          <div class="result-score"><b id="runScore">0</b><small>points</small></div>
+          <p id="gameOverMessage">Even the best adventurers need another try.</p>
+          <button class="primary-button compact" id="retryButton">Try again</button>
+          <button class="text-button" id="homeButton">Back to home</button>
+        </div>
+      </section>
+
+      <section class="screen" id="completeScreen">
+        <div class="result-card complete-card">
+          <div class="star-burst">★</div>
+          <span class="result-kicker">Level complete</span>
+          <h2 id="completeTitle">Purrfect!</h2>
+          <div class="level-stars" id="levelStars">★★★</div>
+          <div class="stat-row">
+            <div><b id="completeCoins">0/0</b><small>coins</small></div>
+            <div><b id="completeScore">0</b><small>score</small></div>
+            <div><b id="completeTime">0:00</b><small>time</small></div>
+          </div>
+          <button class="primary-button compact" id="nextButton">Next chapter</button>
+          <button class="text-button" id="replayButton">Replay level</button>
+        </div>
+      </section>
+
+      <section class="screen ending-screen" id="endingScreen">
+        <div class="ending-card">
+          <div class="ending-cats" aria-hidden="true">
+            <span class="ending-cat lilith-ending"></span>
+            <span class="ending-cat glitch-ending"></span>
+          </div>
+          <span class="result-kicker">The journey is complete</span>
+          <h2>Home, together.</h2>
+          <p>After twenty moonlit paths, Lilith and Glitch have finally found the warm light waiting for them.</p>
+          <div class="ending-stars">✦ ★ ✦</div>
+          <button class="primary-button compact" id="endingHomeButton">Return to adventure log</button>
+        </div>
+      </section>
+
+      <section class="screen modal-screen" id="pauseScreen">
+        <div class="modal-card pause-card">
+          <span class="result-kicker">Adventure paused</span>
+          <h2>Take a breather</h2>
+          <button class="primary-button compact" id="resumeButton">Keep going</button>
+          <button class="secondary-button" id="restartButton">Restart level</button>
+          <button class="text-button" id="pauseHomeButton">Save & exit</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel" aria-hidden="true">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow" id="panelEyebrow">Adventure log</span>
+            <h2 id="panelTitle">Levels</h2>
+          </div>
+          <button class="icon-button light" id="closePanel" aria-label="Close panel">×</button>
+        </div>
+        <div class="panel-content" id="panelContent"></div>
+      </section>
+
+      <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+      <div class="touch-controls" id="touchControls">
+        <button id="jumpButton" aria-label="Jump">
+          <span>↑</span>
+          <small>JUMP</small>
+        </button>
+        <button id="dashButton" aria-label="Dash">
+          <span>»</span>
+          <small>DASH</small>
+        </button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
